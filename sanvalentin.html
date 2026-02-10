@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>San Valentín 💘</title>
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background-color: #ffdde1;
+        margin-top: 100px;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 40px;
+    }
+
+    .boton {
+        font-size: 20px;
+        padding: 10px 20px;
+        margin: 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+        position: absolute;
+    }
+
+    #si {
+        background-color: #ff4d6d;
+        color: white;
+        left: 45%;
+    }
+
+    #no {
+        background-color: #555;
+        color: white;
+        left: 55%;
+    }
+
+    #invitacion {
+        display: none;
+        font-size: 28px;
+        margin-top: 50px;
+    }
+</style>
+</head>
+<body>
+
+<h1>¿Querés ser mi San Valentín? 💕</h1>
+
+<button id="si" class="boton">Sí 💖</button>
+<button id="no" class="boton">No 😢</button>
+
+<div id="invitacion">
+    💌 ¡Perfecto! <br><br>
+    14 de febrero a las 20:00 horas <br>
+    Vestirse facherita ✨
+</div>
+
+<script>
+let botonSi = document.getElementById("si");
+let botonNo = document.getElementById("no");
+let invitacion = document.getElementById("invitacion");
+let tamaño = 20;
+
+botonNo.addEventListener("mouseover", function() {
+    tamaño += 10;
+    botonSi.style.fontSize = tamaño + "px";
+
+    // mover botón "No" a lugar random
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    botonNo.style.left = x + "px";
+    botonNo.style.top = y + "px";
+});
+
+botonSi.addEventListener("click", function() {
+    document.querySelector("h1").style.display = "none";
+    botonSi.style.display = "none";
+    botonNo.style.display = "none";
+    invitacion.style.display = "block";
+});
+</script>
+
+</body>
+</html>
+
